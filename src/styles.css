@@ -1,3 +1,119 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@theme {
+  --color-on-primary: #283044;
+  --color-on-tertiary-fixed: #001e2f;
+  --color-surface-container-high: #1c2b3c;
+  --color-on-surface-variant: #c6c6cd;
+  --color-inverse-on-surface: #233143;
+  --color-on-background: #d4e4fa;
+  --color-inverse-surface: #d4e4fa;
+  --color-on-surface: #d4e4fa;
+  --color-inverse-primary: #565e74;
+  --color-secondary: #4edea3;
+  --color-surface-variant: #273647;
+  --color-surface-bright: #2c3a4c;
+  --color-on-error-container: #ffdad6;
+  --color-tertiary-fixed-dim: #89ceff;
+  --color-surface-tint: #bec6e0;
+  --color-primary-container: #0f172a;
+  --color-on-secondary-fixed: #002113;
+  --color-on-error: #690005;
+  --color-on-secondary-container: #00311f;
+  --color-on-tertiary: #00344d;
+  --color-on-primary-fixed-variant: #3f465c;
+  --color-surface-container-lowest: #010f1f;
+  --color-surface-container: #122131;
+  --color-surface: #051424;
+  --color-secondary-fixed-dim: #4edea3;
+  --color-surface-dim: #051424;
+  --color-outline: #909097;
+  --color-on-secondary: #003824;
+  --color-surface-container-low: #0d1c2d;
+  --color-secondary-container: #00a572;
+  --color-on-tertiary-fixed-variant: #004c6e;
+  --color-tertiary-fixed: #c9e6ff;
+  --color-tertiary: #89ceff;
+  --color-primary-fixed-dim: #bec6e0;
+  --color-on-tertiary-container: #0089c3;
+  --color-error-container: #93000a;
+  --color-surface-container-highest: #273647;
+  --color-error: #ffb4ab;
+  --color-outline-variant: #45464d;
+  --color-background: #051424;
+  --color-on-secondary-fixed-variant: #005236;
+  --color-primary: #bec6e0;
+  --color-tertiary-container: #001a29;
+  --color-primary-fixed: #dae2fd;
+  --color-on-primary-container: #798098;
+  --color-on-primary-fixed: #131b2e;
+  --color-secondary-fixed: #6ffbbe;
+
+  /* Font family overrides */
+  --font-body-lg: "Be Vietnam Pro", sans-serif;
+  --font-body-md: "Be Vietnam Pro", sans-serif;
+  --font-headline-lg: "Space Grotesk", sans-serif;
+  --font-headline-md: "Space Grotesk", sans-serif;
+  --font-label-sm: "Space Grotesk", sans-serif;
+  --font-label-md: "Space Grotesk", sans-serif;
+  --font-display-xl: "Space Grotesk", sans-serif;
+
+  /* Font size & properties overrides */
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.6;
+  --text-body-md--font-weight: 400;
+
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 1.2;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 32px;
+  --text-headline-md--line-height: 1.3;
+  --text-headline-md--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 1.0;
+  --text-label-sm--font-weight: 700;
+
+  --text-label-md: 14px;
+  --text-label-md--line-height: 1.0;
+  --text-label-md--letter-spacing: 0.05em;
+  --text-label-md--font-weight: 500;
+
+  --text-display-xl: 64px;
+  --text-display-xl--line-height: 1.1;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-xl--font-weight: 700;
+
+  /* Border radius override */
+  --radius-sm: 0.25rem;
+  --radius-DEFAULT: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Custom Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 40px;
+  --spacing-xxl: 80px;
+  --spacing-gutter: 24px;
+  --spacing-margin: 32px;
+  --spacing-unit: 4px;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.glass-panel {
+  backdrop-filter: blur(20px);
+  background-color: rgba(5, 20, 36, 0.7);
+}
