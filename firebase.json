@@ -1,0 +1,16 @@
+{
+  "hosting": {
+    "public": "dist/scenic-city-summit-message-board/browser",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
