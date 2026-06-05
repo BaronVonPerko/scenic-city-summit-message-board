@@ -123,28 +123,20 @@ export class MessageListComponent {
   }
 
   getTags(message: any): { label: string, bgClass: string, textClass: string }[] {
-    const text = (message.message || '').toLowerCase();
     const tags: { label: string, bgClass: string, textClass: string }[] = [];
     
-    if (text.includes('rust')) {
-      tags.push({ label: 'Tech Talk', bgClass: 'bg-blue-500/10 border-blue-500/20', textClass: 'text-blue-400' });
-      tags.push({ label: 'Rust', bgClass: 'bg-teal-500/10 border-teal-500/20', textClass: 'text-teal-400' });
-    } else if (text.includes('serverless') || text.includes('orchestration') || text.includes('function') || text.includes('tech') || text.includes('workshop')) {
-      tags.push({ label: 'Tech Talk', bgClass: 'bg-blue-500/10 border-blue-500/20', textClass: 'text-blue-400' });
-      tags.push({ label: 'Inspired', bgClass: 'bg-teal-500/10 border-teal-500/20', textClass: 'text-teal-400' });
-    } else if (text.includes('ethics') || text.includes('ai') || text.includes('keynote') || text.includes('privacy')) {
-      tags.push({ label: 'Tech Talk', bgClass: 'bg-blue-500/10 border-blue-500/20', textClass: 'text-blue-400' });
-      tags.push({ label: 'Ethical AI', bgClass: 'bg-teal-500/10 border-teal-500/20', textClass: 'text-teal-400' });
-    } else if (text.includes('ui') || text.includes('design') || text.includes('glassmorphic') || text.includes('app')) {
-      tags.push({ label: 'Inspired', bgClass: 'bg-teal-500/10 border-teal-500/20', textClass: 'text-teal-400' });
-      tags.push({ label: 'UI Design', bgClass: 'bg-secondary/10 border-secondary/20', textClass: 'text-secondary' });
-    } else if (text.includes('hike') || text.includes('outdoor') || text.includes('walk') || text.includes('coffee') || text.includes('mixer') || text.includes('community')) {
-      tags.push({ label: 'Networking', bgClass: 'bg-blue-500/10 border-blue-500/20', textClass: 'text-blue-400' });
-      tags.push({ label: 'Community', bgClass: 'bg-secondary/10 border-secondary/20', textClass: 'text-secondary' });
-    } else {
-      tags.push({ label: 'Community', bgClass: 'bg-secondary/10 border-secondary/20', textClass: 'text-secondary' });
-      tags.push({ label: 'Summit', bgClass: 'bg-blue-500/10 border-blue-500/20', textClass: 'text-blue-400' });
+    // Add AI generated sentiment tags if they exist
+    if (message.sentiment && Array.isArray(message.sentiment)) {
+      message.sentiment.forEach((sent: string) => {
+        const label = sent.charAt(0).toUpperCase() + sent.slice(1);
+        tags.push({
+          label,
+          bgClass: 'bg-violet-500/10 border-violet-500/20',
+          textClass: 'text-violet-400'
+        });
+      });
     }
+
     return tags;
   }
 }
