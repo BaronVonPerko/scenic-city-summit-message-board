@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // This security rules file assumes the following data structures:
+    //
+    // Collection: messages
+    // Document ID: auto-generated
+    // Fields:
+    //   - username: string (required, 1-50 characters) - The name of the posting user
+    //   - message: string (required, 1-5000 characters) - The content of the post
+    //   - timestamp: timestamp (required, recent) - The time the message was created
+    //   - sentiment: list of strings (required, max 10 elements, each element 1-50 characters) - Sentiment tags
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    // Check if the request contains only the allowed fields
+    function hasOnlyAllowedFields(data, allowedFields) {
+      return data.keys().hasOnly(allowedFields);
+    }
+
+    // Check if the request contains all required fields
+    function hasRequiredFields(data, requiredFields) {
+      return data.keys().hasAll(requiredFields);
+    }
+
+    // Check if the timestamp is recent (within 5 minutes of request time)
+    function isRecent(time) {
+      return time is timestamp &&
+             time > request.time - duration.value(5, 'm') &&
+             time <= request.time;
+    }
+
+    // Validate the sentiment list deep structure (up to 10 elements, each a string <= 50 chars)
+    function isValidSentimentList(sentiment) {
+      return sentiment is list &&
+             sentiment.size() <= 10 &&
+             (sentiment.size() == 0 || (sentiment[0] is string && sentiment[0].size() > 0 && sentiment[0].size() <= 50)) &&
+             (sentiment.size() <= 1 || (sentiment[1] is string && sentiment[1].size() > 0 && sentiment[1].size() <= 50)) &&
+             (sentiment.size() <= 2 || (sentiment[2] is string && sentiment[2].size() > 0 && sentiment[2].size() <= 50)) &&
+             (sentiment.size() <= 3 || (sentiment[3] is string && sentiment[3].size() > 0 && sentiment[3].size() <= 50)) &&
+             (sentiment.size() <= 4 || (sentiment[4] is string && sentiment[4].size() > 0 && sentiment[4].size() <= 50)) &&
+             (sentiment.size() <= 5 || (sentiment[5] is string && sentiment[5].size() > 0 && sentiment[5].size() <= 50)) &&
+             (sentiment.size() <= 6 || (sentiment[6] is string && sentiment[6].size() > 0 && sentiment[6].size() <= 50)) &&
+             (sentiment.size() <= 7 || (sentiment[7] is string && sentiment[7].size() > 0 && sentiment[7].size() <= 50)) &&
+             (sentiment.size() <= 8 || (sentiment[8] is string && sentiment[8].size() > 0 && sentiment[8].size() <= 50)) &&
+             (sentiment.size() <= 9 || (sentiment[9] is string && sentiment[9].size() > 0 && sentiment[9].size() <= 50));
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    // Validate a message document structure and constraints
+    function isValidMessage(data) {
+      return hasRequiredFields(data, ['username', 'message', 'timestamp', 'sentiment']) &&
+             hasOnlyAllowedFields(data, ['username', 'message', 'timestamp', 'sentiment']) &&
+             data.username is string &&
+             data.username.size() >= 1 &&
+             data.username.size() <= 50 &&
+             data.message is string &&
+             data.message.size() >= 1 &&
+             data.message.size() <= 5000 &&
+             isRecent(data.timestamp) &&
+             isValidSentimentList(data.sentiment);
+    }
+
+    // Match any document in the 'messages' collection
+    match /messages/{messageId} {
+      // Anyone can read messages
+      allow read: if true;
+      
+      // Anyone can create a message as long as it matches the schema validation
+      allow create: if isValidMessage(request.resource.data);
+      
+      // Nobody is allowed to update or delete messages
+      allow update, delete: if false;
+    }
+  }
+}
